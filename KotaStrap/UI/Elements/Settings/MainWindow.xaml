@@ -14,9 +14,9 @@
              MinWidth="1000"
              Width="1000"
              Height="580"
-             Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+             Background="{DynamicResource KotaWindowBackground}"
              ExtendsContentIntoTitleBar="True"
-             WindowBackdropType="Mica"
+             WindowBackdropType="None"
              WindowStartupLocation="CenterScreen"
              Closing="WpfUiWindow_Closing"
              Closed="WpfUiWindow_Closed">

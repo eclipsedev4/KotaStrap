@@ -28,6 +28,10 @@ namespace KotaStrap
 
         public const long DaHoodPlaceId = 2788229376;
 
+        // KOTA: while this is true the in-game KotaStrap watermark is always on for everyone (the switch is locked).
+        // Set it to false in a later version to let players turn the watermark off.
+        public const bool WatermarkLocked = true;
+
         public const string DownloadURL = $"{WebsiteBase}/releases/latest";
 
         public const string HelpURL = $"{WikiBase}/wiki/help/";

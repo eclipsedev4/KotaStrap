@@ -10,6 +10,18 @@
         From2006,
 
         [EnumSort(Order = 2)]
-        From2013
+        From2013,
+
+        [EnumSort(Order = 4)]
+        [EnumName(StaticName = "Kota Dot")]
+        KotaDot,
+
+        [EnumSort(Order = 5)]
+        [EnumName(StaticName = "Kota Cross")]
+        KotaCross,
+
+        [EnumSort(Order = 6)]
+        [EnumName(StaticName = "Kota Circle")]
+        KotaCircle
     }
 }

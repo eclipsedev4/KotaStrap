@@ -6,4 +6,7 @@
     <!-- KotaStrap: near-black background -->
     <Color x:Key="ApplicationBackgroundColor">#0B0B0C</Color>
     <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="#0B0B0C" />
+
+    <!-- KotaStrap: solid window background (no see-through effect) -->
+    <SolidColorBrush x:Key="KotaWindowBackground" Color="#0B0B0C" />
 </ResourceDictionary>

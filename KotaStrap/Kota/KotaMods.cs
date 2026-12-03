@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
@@ -35,10 +35,87 @@ namespace KotaStrap.Kota
 
         private static string RobloxGlobalSettingsPath => Path.Combine(Paths.LocalAppData, "Roblox", "GlobalBasicSettings_13.xml");
 
-        #region FPS
+        #region FPS / graphics flags
+        // Every flag here is on Roblox's FastFlag allowlist (Sept 2025). Roblox ignores anything that isn't.
+        public static class Flags
+        {
+            public const string PreferD3D11 = "FFlagDebugGraphicsPreferD3D11";
+            public const string PreferVulkan = "FFlagDebugGraphicsPreferVulkan";
+            public const string PreferOpenGL = "FFlagDebugGraphicsPreferOpenGL";
+            public const string QualityLevel = "DFIntDebugFRMQualityLevelOverride";
+            public const string GraySky = "FFlagDebugSkyGray";
+            public const string PauseVoxelizer = "DFFlagDebugPauseVoxelizer";
+            public const string GrassMin = "FIntFRMMinGrassDistance";
+            public const string GrassMax = "FIntFRMMaxGrassDistance";
+            public const string GrassMotion = "FIntGrassMovementReducedMotionFactor";
+
+            public static readonly string[] MeshDetail =
+            {
+                "DFIntCSGLevelOfDetailSwitchingDistance",
+                "DFIntCSGLevelOfDetailSwitchingDistanceL12",
+                "DFIntCSGLevelOfDetailSwitchingDistanceL23",
+                "DFIntCSGLevelOfDetailSwitchingDistanceL34",
+            };
+        }
+
+        public static readonly IReadOnlyDictionary<int, string> QualityLevelOptions = new Dictionary<int, string>
+        {
+            { 0, "Roblox default" },
+            { 1, "1 (lowest, max FPS)" },
+            { 3, "3" },
+            { 5, "5" },
+            { 8, "8" },
+            { 10, "10" },
+            { 15, "15" },
+            { 21, "21 (highest)" },
+        };
+
+        public static bool IsOn(string flag) => String.Equals(App.FastFlags.GetValue(flag), "True", StringComparison.OrdinalIgnoreCase);
+
+        public static void SetOn(string flag, bool on) => App.FastFlags.SetValue(flag, on ? "True" : null);
+
+        public static GraphicsApi GetGraphicsApi()
+        {
+            if (IsOn(Flags.PreferD3D11)) return GraphicsApi.Direct3D11;
+            if (IsOn(Flags.PreferVulkan)) return GraphicsApi.Vulkan;
+            if (IsOn(Flags.PreferOpenGL)) return GraphicsApi.OpenGL;
+            return GraphicsApi.Automatic;
+        }
+
+        public static void SetGraphicsApi(GraphicsApi api)
+        {
+            SetOn(Flags.PreferD3D11, api == GraphicsApi.Direct3D11);
+            SetOn(Flags.PreferVulkan, api == GraphicsApi.Vulkan);
+            SetOn(Flags.PreferOpenGL, api == GraphicsApi.OpenGL);
+        }
+
+        public static int GetQualityLevel() => int.TryParse(App.FastFlags.GetValue(Flags.QualityLevel), out int level) ? level : 0;
+
+        public static void SetQualityLevel(int level) => App.FastFlags.SetValue(Flags.QualityLevel, level > 0 ? level.ToString() : null);
+
+        public static bool GetNoGrass() => App.FastFlags.GetValue(Flags.GrassMax) == "0";
+
+        public static void SetNoGrass(bool on)
+        {
+            App.FastFlags.SetValue(Flags.GrassMin, on ? "0" : null);
+            App.FastFlags.SetValue(Flags.GrassMax, on ? "0" : null);
+        }
+
+        public static bool GetStillGrass() => App.FastFlags.GetValue(Flags.GrassMotion) == "0";
+
+        public static void SetStillGrass(bool on) => App.FastFlags.SetValue(Flags.GrassMotion, on ? "0" : null);
+
+        public static bool GetLowDetailMeshes() => App.FastFlags.GetValue(Flags.MeshDetail[0]) == "0";
+
+        public static void SetLowDetailMeshes(bool on)
+        {
+            foreach (string flag in Flags.MeshDetail)
+                App.FastFlags.SetValue(flag, on ? "0" : null);
+        }
+
         /// <summary>
-        /// FPS Boost only uses flags Roblox still allows locally (Roblox ignores everything off its FFlag allowlist).
-        /// Lower MSAA, lowest texture quality, and no DPI upscaling = less GPU work per frame.
+        /// FPS Boost: lower anti-aliasing, lowest textures, no DPI upscaling, frozen lighting updates,
+        /// no grass and low-detail meshes. All allowlisted flags.
         /// </summary>
         public static void SetFpsBoost(bool enabled)
         {
@@ -48,6 +125,10 @@ namespace KotaStrap.Kota
             App.FastFlags.SetValue(flags["Rendering.TextureQuality.OverrideEnabled"], enabled ? "True" : null);
             App.FastFlags.SetValue(flags["Rendering.TextureQuality.Level"], enabled ? "0" : null);
             App.FastFlags.SetValue(flags["Rendering.DisableScaling"], enabled ? "True" : null);
+
+            SetOn(Flags.PauseVoxelizer, enabled);
+            SetNoGrass(enabled);
+            SetLowDetailMeshes(enabled);
         }
 
         /// <summary>
@@ -286,6 +367,43 @@ namespace KotaStrap.Kota
             {
                 App.Logger.WriteException($"{LOG_IDENT_CLASS}::SaveManifest", ex);
             }
+        }
+        #endregion
+
+        #region Log cleaner
+        /// <summary>
+        /// Deletes old Roblox log files (they pile up to hundreds of MB). Logs in use by a running Roblox are skipped.
+        /// </summary>
+        public static (int Files, long Bytes) CleanRobloxLogs()
+        {
+            const string LOG_IDENT = $"{LOG_IDENT_CLASS}::CleanRobloxLogs";
+
+            string folder = Path.Combine(Paths.LocalAppData, "Roblox", "logs");
+
+            int files = 0;
+            long bytes = 0;
+
+            if (!Directory.Exists(folder))
+                return (0, 0);
+
+            foreach (string file in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+            {
+                try
+                {
+                    long size = new FileInfo(file).Length;
+                    File.Delete(file);
+                    files++;
+                    bytes += size;
+                }
+                catch
+                {
+                    // in use by a running Roblox - leave it
+                }
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, $"Deleted {files} Roblox log files ({bytes / 1024 / 1024} MB)");
+
+            return (files, bytes);
         }
         #endregion
 

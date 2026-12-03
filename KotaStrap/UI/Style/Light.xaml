@@ -2,4 +2,7 @@
     <SolidColorBrush x:Key="NewTextEditorBackground" Color="White" />
     <SolidColorBrush x:Key="NewTextEditorForeground" Color="Black" />
     <SolidColorBrush x:Key="NewTextEditorLink" Color="Blue" />
+
+    <!-- KotaStrap: solid window background (no see-through effect) -->
+    <SolidColorBrush x:Key="KotaWindowBackground" Color="#F3F3F3" />
 </ResourceDictionary>

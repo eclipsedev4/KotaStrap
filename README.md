@@ -13,6 +13,17 @@ KotaStrap is a Roblox bootstrapper for Windows that replaces the standard Roblox
 - **FPS**
   - **Frame rate cap**: sets Roblox's own *Maximum Frame Rate* setting before every launch. The options are 60, 120, 144, 165, 240, 360 and uncapped.
   - **FPS Boost**: lowers anti-aliasing, texture quality and high-DPI scaling. It only uses flags that Roblox still allows on its FastFlag allowlist.
+- **Graphics** – every option uses a flag on Roblox's official FastFlag allowlist, so they all actually work:
+  - Graphics API (Automatic, Direct3D 11, Vulkan or OpenGL)
+  - a locked graphics quality level
+  - gray sky
+  - frozen lighting updates
+  - no grass or still grass
+  - low-detail meshes
+- **Kota crosshairs** – Dot, Cross and Circle cursors, plus matching shift-lock crosshairs.
+- **Skybox (experimental)** – Kota Night, Gray, Sunset and Purple. These replace the default Roblox sky, so they only show in games that don't use their own sky.
+- **KotaStrap watermark** – the KotaStrap banner sits in a corner of the Roblox window, and you can pick which corner. It has a transparent background, clicks go straight through it, and it only shows while Roblox is the active window.
+- **Clean Roblox logs** – deletes old log files with one click.
 - **Kota topbar and hotbar** – the Roblox topbar and backpack slots are restyled in clean black and white in **every game**. KotaStrap processes whatever images the installed Roblox version ships, so the restyle keeps working after Roblox updates. To use your own icon, drop a PNG with the same name into `Modifications\content\textures\ui\TopBar`. KotaStrap never overwrites your files.
 - **KotaStrap window** – when Roblox is launched through KotaStrap, its window is called "Roblox with KotaStrap" and uses the KotaStrap icon in the title bar and taskbar. Launching Roblox some other way leaves it as normal Roblox.
 - **Opening animation** – the logo spins in, the "KotaStrap" text slides out from behind it, and then the underline draws in. The launch window plays the same animation while Roblox updates.

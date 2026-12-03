@@ -7,9 +7,16 @@
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:KotaStrap.UI.Elements.Controls"
       mc:Ignorable="d"
-      d:DesignHeight="900" d:DesignWidth="800"
+      d:DesignHeight="1600" d:DesignWidth="800"
       Title="KotaPage"
       Scrollable="True">
+    <ui:UiPage.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <DataTemplate x:Key="EnumItem">
+            <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+        </DataTemplate>
+    </ui:UiPage.Resources>
+
     <StackPanel Margin="0,0,14,14">
 
         <!-- header -->
@@ -39,14 +46,84 @@
 
         <controls:OptionControl
             Header="FPS Boost"
-            Description="Turns down the heavy graphics work (anti-aliasing, texture quality, high-DPI scaling) using only flags Roblox still allows. Big gain on weaker PCs.">
+            Description="One switch for max FPS: lower anti-aliasing, lowest textures, no high-DPI scaling, frozen lighting updates, no grass and low-detail meshes.">
             <ui:ToggleSwitch IsChecked="{Binding FpsBoost, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <!-- Custom UI -->
-        <TextBlock Text="Custom UI" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
-        <TextBlock Text="Applies in every game, Da Hood included. Turn off to get the normal Roblox look back on the next launch." FontSize="13"
+        <!-- Graphics -->
+        <TextBlock Text="Graphics" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
+        <TextBlock Text="Every option here uses a flag on Roblox's official allowlist, so it actually works (Roblox ignores everything else)." FontSize="13"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+
+        <controls:OptionControl
+            Header="Graphics API"
+            Description="Which graphics engine Roblox uses. Try Vulkan or Direct3D 11 if you get stutters; Automatic is Roblox's choice.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding GraphicsApis, Mode=OneTime}"
+                      SelectedItem="{Binding SelectedGraphicsApi, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Graphics quality"
+            Description="Locks Roblox's graphics quality to a level, ignoring the in-game slider. Lower = more FPS.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding QualityLevelOptions, Mode=OneTime}"
+                      DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding QualityLevel, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Gray sky"
+            Description="Replaces the sky with plain gray in every game. Clean look, slightly less to render.">
+            <ui:ToggleSwitch IsChecked="{Binding GraySky, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Freeze lighting updates"
+            Description="Stops Roblox recalculating lighting as things move. Lights stay as they were when you joined. Good FPS gain.">
+            <ui:ToggleSwitch IsChecked="{Binding FreezeLighting, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="No grass"
+            Description="Removes grass decoration from terrain.">
+            <ui:ToggleSwitch IsChecked="{Binding NoGrass, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Still grass"
+            Description="Grass stops swaying.">
+            <ui:ToggleSwitch IsChecked="{Binding StillGrass, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Low-detail meshes"
+            Description="Built objects always use their simplest version. Less detail, more FPS on big maps.">
+            <ui:ToggleSwitch IsChecked="{Binding LowDetailMeshes, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <!-- Mods -->
+        <TextBlock Text="Mods" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
+        <TextBlock Text="Apply in every game, Da Hood included. Changes apply the next time you launch Roblox." FontSize="13"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+
+        <controls:OptionControl
+            Header="Mouse cursor"
+            Description="Kota crosshairs replace the normal Roblox cursor (games that use their own cursor keep theirs).">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding CursorTask.Selections, Mode=OneTime}"
+                      SelectedItem="{Binding CursorTask.NewState, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Shift-lock crosshair"
+            Description="The crosshair shown in the middle of the screen while shift-lock is on.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding ShiftLockTask.Selections, Mode=OneTime}"
+                      SelectedItem="{Binding ShiftLockTask.NewState, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Skybox (experimental)"
+            Description="Replaces Roblox's default sky. Only shows in games that use the default sky - games with their own sky keep it. For a sky that works everywhere, use Gray sky above.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding SkyboxTask.Selections, Mode=OneTime}"
+                      SelectedItem="{Binding SkyboxTask.NewState, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
+        </controls:OptionControl>
 
         <controls:OptionControl
             Header="Kota topbar"
@@ -60,28 +137,54 @@
             <ui:ToggleSwitch IsChecked="{Binding CustomHotbar, Mode=TwoWay}" />
         </controls:OptionControl>
 
+        <ui:CardAction Margin="0,8,0,0" Icon="Folder24" Command="{Binding OpenModsFolderCommand}">
+            <StackPanel>
+                <TextBlock FontSize="14" Text="Open mods folder" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
+                           Text="Add your own mods: put a file at the same path as the Roblox file you want to replace (for example content\textures\ui\TopBar) and KotaStrap keeps it across Roblox updates." />
+            </StackPanel>
+        </ui:CardAction>
+
+        <!-- KotaStrap -->
+        <TextBlock Text="KotaStrap" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
+
+        <controls:OptionControl
+            Header="KotaStrap watermark"
+            Description="Shows the KotaStrap banner in a corner of the Roblox window while you play. Clicks go straight through it.">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Always on" VerticalAlignment="Center" Margin="0,0,12,0"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                           Visibility="{Binding WatermarkLocked, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneTime}" />
+                <ui:ToggleSwitch IsChecked="{Binding Watermark, Mode=TwoWay}" IsEnabled="{Binding WatermarkCanToggle, Mode=OneTime}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Watermark corner"
+            Description="Which corner of the Roblox window the banner sits in. Bottom right keeps it clear of the Da Hood leaderboard.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding WatermarkCorners, Mode=OneTime}"
+                      SelectedItem="{Binding SelectedWatermarkCorner, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
+        </controls:OptionControl>
+
         <controls:OptionControl
             Header="KotaStrap window"
             Description="When you launch through KotaStrap, the Roblox window is called &quot;Roblox with KotaStrap&quot; and uses the KotaStrap icon in the title bar and taskbar.">
             <ui:ToggleSwitch IsChecked="{Binding WindowBranding, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <ui:CardAction Margin="0,8,0,0" Icon="Folder24" Command="{Binding OpenModsFolderCommand}">
-            <StackPanel>
-                <TextBlock FontSize="14" Text="Open mods folder" />
-                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
-                           Text="Want your own topbar icons? Drop a PNG with the same name into content\textures\ui\TopBar here and KotaStrap will use yours instead." />
-            </StackPanel>
-        </ui:CardAction>
-
-        <!-- Intro -->
-        <TextBlock Text="KotaStrap" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
-
         <controls:OptionControl
             Header="Opening animation"
             Description="Plays the KotaStrap logo intro when you open KotaStrap.">
             <ui:ToggleSwitch IsChecked="{Binding ShowSplash, Mode=TwoWay}" />
         </controls:OptionControl>
+
+        <ui:CardAction Margin="0,8,0,0" Icon="Delete24" Command="{Binding CleanLogsCommand}">
+            <StackPanel>
+                <TextBlock FontSize="14" Text="Clean Roblox logs" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
+                           Text="Deletes old Roblox log files, which can pile up to hundreds of MB." />
+            </StackPanel>
+        </ui:CardAction>
 
         <TextBlock Margin="0,16,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
                    Text="Remember to press Save at the bottom to apply your changes." />

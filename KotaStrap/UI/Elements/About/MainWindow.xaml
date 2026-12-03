@@ -9,12 +9,12 @@
              xmlns:resources="clr-namespace:KotaStrap.Resources"
              mc:Ignorable="d"
              Title="{x:Static resources:Strings.About_Title}"
-             Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+             Background="{DynamicResource KotaWindowBackground}"
              MinWidth="800"
              Width="800"
              Height="440"
              ExtendsContentIntoTitleBar="True"
-             WindowBackdropType="Mica"
+             WindowBackdropType="None"
              WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>

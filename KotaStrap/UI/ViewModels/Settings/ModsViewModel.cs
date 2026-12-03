@@ -82,23 +82,7 @@ namespace KotaStrap.UI.ViewModels.Settings
 
         public EmojiModPresetTask EmojiFontTask { get; } = new();
 
-        public EnumModPresetTask<Enums.CursorType> CursorTypeTask { get; } = new("CursorType", new()
-        {
-            {
-                Enums.CursorType.From2006, new()
-                {
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",    "Cursor.From2006.ArrowCursor.png"    },
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png", "Cursor.From2006.ArrowFarCursor.png" }
-                }
-            },
-            {
-                Enums.CursorType.From2013, new()
-                {
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",    "Cursor.From2013.ArrowCursor.png"    },
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png", "Cursor.From2013.ArrowFarCursor.png" }
-                }
-            }
-        });
+        public EnumModPresetTask<Enums.CursorType> CursorTypeTask => Kota.KotaPresets.CursorTask;
 
         public FontModPresetTask TextFontTask { get; } = new();
 

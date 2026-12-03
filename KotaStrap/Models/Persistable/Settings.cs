@@ -39,6 +39,8 @@ namespace KotaStrap.Models.Persistable
         public bool KotaTopbar { get; set; } = true;
         public bool KotaHotbar { get; set; } = true;
         public bool KotaWindowBranding { get; set; } = true;
+        public bool KotaWatermark { get; set; } = true;
+        public WatermarkCorner KotaWatermarkCorner { get; set; } = WatermarkCorner.BottomRight;
 
         // mod preset configuration
         public bool UseDisableAppPatch { get; set; } = false;

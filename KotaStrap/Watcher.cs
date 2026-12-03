@@ -20,6 +20,8 @@ namespace KotaStrap
 
         private readonly CancellationTokenSource _brandingCancel = new();
 
+        private readonly UI.Elements.Kota.KotaWatermarkWindow? _watermark;
+
         public Watcher()
         {
             const string LOG_IDENT = "Watcher";
@@ -70,6 +72,20 @@ namespace KotaStrap
 
                 if (App.Settings.Prop.UseDiscordRichPresence)
                     RichPresence = new(ActivityWatcher);
+            }
+
+            // KotaStrap banner in the corner of the Roblox window
+            if (App.Settings.Prop.KotaWatermark || StaticContent.WatermarkLocked)
+            {
+                try
+                {
+                    _watermark = new(_watcherData.ProcessId, App.Settings.Prop.KotaWatermarkCorner);
+                    _watermark.Start();
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
             }
 
             if (App.Settings.Prop.KotaWindowBranding)
@@ -140,6 +156,15 @@ namespace KotaStrap
             RichPresence?.Dispose();
 
             _brandingCancel.Cancel();
+
+            try
+            {
+                _watermark?.Dispatcher.Invoke(_watermark.Stop);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("Watcher::Dispose", ex);
+            }
             _windowBranding?.Dispose();
 
             GC.SuppressFinalize(this);

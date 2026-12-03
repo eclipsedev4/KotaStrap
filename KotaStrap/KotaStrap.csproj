@@ -35,6 +35,13 @@
     <Resource Include="Resources\Kota\SplashIcon.png" />
     <Resource Include="Resources\Kota\SplashText.png" />
     <Resource Include="Resources\Kota\SplashLine.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Mods\Cursor\KotaDot\*.png" />
+    <EmbeddedResource Include="Resources\Mods\Cursor\KotaCross\*.png" />
+    <EmbeddedResource Include="Resources\Mods\Cursor\KotaCircle\*.png" />
+    <EmbeddedResource Include="Resources\Mods\Sky\**\*.png" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Dark.xshd" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Light.xshd" />
   </ItemGroup>
