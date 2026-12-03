@@ -10,7 +10,8 @@ namespace KotaStrap.UI.Elements.Kota
     /// </summary>
     public sealed class KotaWatermarkWindow : KotaOverlayWindow
     {
-        private const double BannerWidth = 190; // DIPs
+        // Watermark@2x.png is 392px wide, shown at half size so it stays sharp on high-DPI screens
+        private const double BannerWidth = 196; // DIPs
 
         public KotaWatermarkWindow(int processId, WatermarkCorner corner)
             : base(processId, corner, TimeSpan.FromMilliseconds(250))
@@ -19,10 +20,12 @@ namespace KotaStrap.UI.Elements.Kota
 
             var banner = new Image
             {
-                Source = new BitmapImage(new Uri("pack://application:,,,/Resources/WordmarkDark.png")),
+                // pre-shrunk from the full-size logo with a thin dark outline baked in,
+                // so it reads on bright and dark backgrounds without a box behind it
+                Source = new BitmapImage(new Uri("pack://application:,,,/Resources/Kota/Watermark@2x.png")),
                 Width = BannerWidth,
-                Opacity = 0.85,
-                Effect = new DropShadowEffect { BlurRadius = 8, ShadowDepth = 0, Opacity = 0.9, Color = Colors.Black }
+                SnapsToDevicePixels = true,
+                UseLayoutRounding = true
             };
             RenderOptions.SetBitmapScalingMode(banner, BitmapScalingMode.HighQuality);
             Content = banner;

@@ -36,6 +36,7 @@
     <Resource Include="Resources\Kota\SplashIcon.png" />
     <Resource Include="Resources\Kota\SplashText.png" />
     <Resource Include="Resources\Kota\SplashLine.png" />
+    <Resource Include="Resources\Kota\Watermark@2x.png" />
   </ItemGroup>
 
   <ItemGroup>
