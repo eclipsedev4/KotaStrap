@@ -21,13 +21,14 @@ namespace KotaStrap.Kota
         private const int ICON_BIG = 1;
         private const uint SMTO_ABORTIFHUNG = 0x0002;
 
-        private readonly int _processId;
+        /// <summary>The Roblox process to brand. The watcher changes it if Roblox hands the game to another process.</summary>
+        public int ProcessId { get; set; }
         private readonly System.Drawing.Icon _bigIcon;
         private readonly System.Drawing.Icon _smallIcon;
 
         public KotaWindowBranding(int processId)
         {
-            _processId = processId;
+            ProcessId = processId;
 
             var icon = Properties.Resources.IconKotaStrap;
             _bigIcon = new System.Drawing.Icon(icon, 32, 32);
@@ -48,7 +49,7 @@ namespace KotaStrap.Kota
                 try
                 {
                     // find the window without opening the Roblox process (its anti-cheat blocks that)
-                    IntPtr hwnd = KotaRobloxWindow.Find(_processId);
+                    IntPtr hwnd = KotaRobloxWindow.Find(ProcessId);
 
                     if (hwnd != IntPtr.Zero && Apply(hwnd) && !loggedSuccess)
                     {

@@ -142,6 +142,8 @@ namespace KotaStrap
 
         public async Task Run()
         {
+            const string LOG_IDENT = "Watcher::Run";
+
             if (!_lock.IsAcquired || _watcherData is null)
                 return;
 
@@ -151,8 +153,65 @@ namespace KotaStrap
             if (_windowBranding is not null)
                 _ = Task.Run(() => _windowBranding.Run(_brandingCancel.Token));
 
-            while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
+            int trackedPid = _watcherData.ProcessId;
+            DateTime started = DateTime.UtcNow;
+            DateTime? windowLostAt = null;
+            bool hadWindow = false;
+
+            while (true)
+            {
+                bool alive = Utilities.GetProcessesSafe().Any(x => x.Id == trackedPid);
+
+                if (!alive)
+                {
+                    // Roblox's desktop app can hand the game to another Roblox process and exit - follow it
+                    int handoff = Kota.KotaMods.FindHandoffTarget(trackedPid);
+
+                    if (handoff == 0 && (DateTime.UtcNow - started).TotalSeconds < 20)
+                    {
+                        // the other process may not have opened its window yet
+                        await Task.Delay(1000);
+                        handoff = Kota.KotaMods.FindHandoffTarget(trackedPid);
+
+                        if (handoff == 0)
+                            continue;
+                    }
+
+                    if (handoff == 0)
+                        break;
+
+                    App.Logger.WriteLine(LOG_IDENT, $"Roblox handed off from PID {trackedPid} to PID {handoff}, following it");
+                    trackedPid = handoff;
+                    hadWindow = false;
+                    windowLostAt = null;
+
+                    if (_windowBranding is not null)
+                        _windowBranding.ProcessId = handoff;
+
+                    _watermark?.Dispatcher.Invoke(() => _watermark.ProcessId = handoff);
+                    _inputOverlay?.Dispatcher.Invoke(() => _inputOverlay.ProcessId = handoff);
+
+                    continue;
+                }
+
+                // the Roblox app can keep running in the tray after the game window closes - treat that as closed
+                bool hasWindow = Kota.KotaRobloxWindow.Find(trackedPid) != IntPtr.Zero;
+
+                if (hasWindow)
+                {
+                    hadWindow = true;
+                    windowLostAt = null;
+                }
+                else if (hadWindow)
+                {
+                    windowLostAt ??= DateTime.UtcNow;
+
+                    if ((DateTime.UtcNow - windowLostAt.Value).TotalSeconds > 10)
+                        break;
+                }
+
                 await Task.Delay(1000);
+            }
 
             if (_watcherData.AutoclosePids is not null)
             {

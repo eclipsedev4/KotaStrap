@@ -560,6 +560,10 @@ namespace KotaStrap
 
             SetStatus(Strings.Bootstrapper_Status_Starting);
 
+            // KotaStrap: a Roblox app idling in the tray would take over this launch
+            if (_launchMode == LaunchMode.Player)
+                Kota.KotaMods.CloseIdleTrayRoblox();
+
             var startInfo = new ProcessStartInfo()
             {
                 FileName = AppData.ExecutablePath,

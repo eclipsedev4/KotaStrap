@@ -414,6 +414,56 @@ namespace KotaStrap.Kota
         }
         #endregion
 
+        #region Roblox tray app
+        /// <summary>
+        /// Roblox's newer desktop app can stay running in the system tray after you close it. A new launch then hands
+        /// the game to that background copy and exits, so KotaStrap loses track of it (no watermark, title, overlays or
+        /// Discord status). Before launching, close any Roblox player that has no window open - it isn't running a game.
+        /// </summary>
+        public static void CloseIdleTrayRoblox()
+        {
+            const string LOG_IDENT = $"{LOG_IDENT_CLASS}::CloseIdleTrayRoblox";
+
+            foreach (var process in Process.GetProcessesByName("RobloxPlayerBeta"))
+            {
+                using (process)
+                {
+                    try
+                    {
+                        if (KotaRobloxWindow.Find(process.Id) != IntPtr.Zero)
+                            continue; // has a window: someone is playing, leave it alone
+
+                        App.Logger.WriteLine(LOG_IDENT, $"Closing idle Roblox in the tray (PID {process.Id})");
+                        process.Kill();
+                        process.WaitForExit(3000);
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"Couldn't close PID {process.Id}");
+                        App.Logger.WriteException(LOG_IDENT, ex);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// If Roblox handed the game to another Roblox process, find that one (a Roblox player with a window).
+        /// </summary>
+        public static int FindHandoffTarget(int exitedProcessId)
+        {
+            foreach (var process in Process.GetProcessesByName("RobloxPlayerBeta"))
+            {
+                using (process)
+                {
+                    if (process.Id != exitedProcessId && KotaRobloxWindow.Find(process.Id) != IntPtr.Zero)
+                        return process.Id;
+                }
+            }
+
+            return 0;
+        }
+        #endregion
+
         #region Log cleaner
         /// <summary>
         /// Deletes old Roblox log files (they pile up to hundreds of MB). Logs in use by a running Roblox are skipped.
