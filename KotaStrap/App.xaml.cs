@@ -386,6 +386,16 @@ namespace KotaStrap
                 State.Load();
                 FastFlags.Load();
 
+                // KotaStrap 1.0.6: move everyone on the plain Fluent launch window to the KotaStrap one (once)
+                if (!Settings.Prop.KotaStyleMigrated)
+                {
+                    if (Settings.Prop.BootstrapperStyle == BootstrapperStyle.FluentDialog)
+                        Settings.Prop.BootstrapperStyle = BootstrapperStyle.KotaDialog;
+
+                    Settings.Prop.KotaStyleMigrated = true;
+                    Settings.Save();
+                }
+
                 if (!Locale.SupportedLocales.ContainsKey(Settings.Prop.Locale))
                 {
                     Settings.Prop.Locale = "nil";

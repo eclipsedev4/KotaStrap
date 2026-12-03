@@ -34,6 +34,7 @@ namespace KotaStrap.Models.Persistable
 
         // KotaStrap configuration
         public bool KotaShowSplash { get; set; } = true;
+        public bool KotaStyleMigrated { get; set; } = false;
         public int KotaFpsCap { get; set; } = 0; // 0 = leave Roblox's own setting alone
         public bool KotaFpsBoost { get; set; } = false;
         public bool KotaTopbar { get; set; } = true;

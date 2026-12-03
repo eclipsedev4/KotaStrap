@@ -9,6 +9,25 @@ namespace KotaStrap.Extensions
     {
         public static Icon GetSized(this Icon icon, int width, int height) => new(icon, new Size(width, height));
 
+        /// <summary>
+        /// Launch window icon. The KotaStrap icon comes from a high-resolution PNG so it stays sharp when shown large.
+        /// </summary>
+        public static ImageSource GetBootstrapperImageSource(this BootstrapperIcon icon)
+        {
+            if (icon == BootstrapperIcon.IconKotaStrap)
+            {
+                var image = new BitmapImage();
+                image.BeginInit();
+                image.UriSource = new Uri("pack://application:,,,/Resources/KotaIcon.png");
+                image.CacheOption = BitmapCacheOption.OnLoad;
+                image.EndInit();
+                image.Freeze();
+                return image;
+            }
+
+            return icon.GetIcon().GetImageSource();
+        }
+
         public static ImageSource GetImageSource(this Icon icon, bool handleException = true)
         {
             using MemoryStream stream = new();
