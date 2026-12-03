@@ -60,6 +60,12 @@
             <ui:ToggleSwitch IsChecked="{Binding CustomHotbar, Mode=TwoWay}" />
         </controls:OptionControl>
 
+        <controls:OptionControl
+            Header="KotaStrap window"
+            Description="When you launch through KotaStrap, the Roblox window is called &quot;Roblox with KotaStrap&quot; and uses the KotaStrap icon in the title bar and taskbar.">
+            <ui:ToggleSwitch IsChecked="{Binding WindowBranding, Mode=TwoWay}" />
+        </controls:OptionControl>
+
         <ui:CardAction Margin="0,8,0,0" Icon="Folder24" Command="{Binding OpenModsFolderCommand}">
             <StackPanel>
                 <TextBlock FontSize="14" Text="Open mods folder" />

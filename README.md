@@ -14,6 +14,7 @@ KotaStrap is a Roblox bootstrapper for Windows that replaces the standard Roblox
   - **Frame rate cap**: sets Roblox's own *Maximum Frame Rate* setting before every launch. The options are 60, 120, 144, 165, 240, 360 and uncapped.
   - **FPS Boost**: lowers anti-aliasing, texture quality and high-DPI scaling. It only uses flags that Roblox still allows on its FastFlag allowlist.
 - **Kota topbar and hotbar** – the Roblox topbar and backpack slots are restyled in clean black and white in **every game**. KotaStrap processes whatever images the installed Roblox version ships, so the restyle keeps working after Roblox updates. To use your own icon, drop a PNG with the same name into `Modifications\content\textures\ui\TopBar`. KotaStrap never overwrites your files.
+- **KotaStrap window** – when Roblox is launched through KotaStrap, its window is called "Roblox with KotaStrap" and uses the KotaStrap icon in the title bar and taskbar. Launching Roblox some other way leaves it as normal Roblox.
 - **Opening animation** – the logo spins in, the "KotaStrap" text slides out from behind it, and then the underline draws in. The launch window plays the same animation while Roblox updates.
 - **Discord Rich Presence** – shows "Playing **KotaStrap**" with the KotaStrap logo, the game you're in and who made it. When joins are allowed (Integrations → *Allow activity joining*), friends get a **Join server** button.
 - **Auto-updater** – checks this repo's GitHub releases on launch and updates itself.

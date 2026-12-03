@@ -38,6 +38,7 @@ namespace KotaStrap.Models.Persistable
         public bool KotaFpsBoost { get; set; } = false;
         public bool KotaTopbar { get; set; } = true;
         public bool KotaHotbar { get; set; } = true;
+        public bool KotaWindowBranding { get; set; } = true;
 
         // mod preset configuration
         public bool UseDisableAppPatch { get; set; } = false;

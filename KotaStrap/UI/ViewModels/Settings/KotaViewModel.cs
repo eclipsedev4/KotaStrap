@@ -42,6 +42,12 @@ namespace KotaStrap.UI.ViewModels.Settings
             set => App.Settings.Prop.KotaHotbar = value;
         }
 
+        public bool WindowBranding
+        {
+            get => App.Settings.Prop.KotaWindowBranding;
+            set => App.Settings.Prop.KotaWindowBranding = value;
+        }
+
         public bool ShowSplash
         {
             get => App.Settings.Prop.KotaShowSplash;

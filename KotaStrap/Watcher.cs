@@ -16,6 +16,10 @@ namespace KotaStrap
 
         public readonly DiscordRichPresence? RichPresence;
 
+        private readonly Kota.KotaWindowBranding? _windowBranding;
+
+        private readonly CancellationTokenSource _brandingCancel = new();
+
         public Watcher()
         {
             const string LOG_IDENT = "Watcher";
@@ -68,6 +72,9 @@ namespace KotaStrap
                     RichPresence = new(ActivityWatcher);
             }
 
+            if (App.Settings.Prop.KotaWindowBranding)
+                _windowBranding = new(_watcherData.ProcessId);
+
             _notifyIcon = new(this);
         }
 
@@ -108,6 +115,10 @@ namespace KotaStrap
 
             ActivityWatcher?.Start();
 
+            // "Roblox with KotaStrap" title + KotaStrap icon on the Roblox window
+            if (_windowBranding is not null)
+                _ = Task.Run(() => _windowBranding.Run(_brandingCancel.Token));
+
             while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
                 await Task.Delay(1000);
 
@@ -127,6 +138,9 @@ namespace KotaStrap
 
             _notifyIcon?.Dispose();
             RichPresence?.Dispose();
+
+            _brandingCancel.Cancel();
+            _windowBranding?.Dispose();
 
             GC.SuppressFinalize(this);
         }
