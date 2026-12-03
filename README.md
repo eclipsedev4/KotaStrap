@@ -32,7 +32,7 @@ To ship an update, raise `<Version>` in `KotaStrap/KotaStrap.csproj` (for exampl
 
 ## Is it safe / can it get me banned?
 
-KotaStrap doesn't inject into Roblox or touch gameplay. It does the same things KotaStrap does: it downloads the official Roblox client, swaps image files in the client folder and sets allowed client settings.
+KotaStrap doesn't inject into Roblox or touch gameplay. It only does what other popular Roblox bootstrappers do: it downloads the official Roblox client, swaps image files in the client folder and sets allowed client settings.
 
 ## Credits
 
