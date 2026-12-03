@@ -1,4 +1,4 @@
-namespace KotaStrap.Enums
+﻿namespace KotaStrap.Enums
 {
     public enum ShiftLockCursor
     {
@@ -10,20 +10,6 @@ namespace KotaStrap.Enums
         KotaCross,
         [EnumName(StaticName = "Kota Circle")]
         KotaCircle
-    }
-
-    public enum SkyboxType
-    {
-        [EnumName(StaticName = "Roblox default")]
-        Default,
-        [EnumName(StaticName = "Kota Night")]
-        KotaNight,
-        [EnumName(StaticName = "Kota Gray")]
-        KotaGray,
-        [EnumName(StaticName = "Kota Sunset")]
-        KotaSunset,
-        [EnumName(StaticName = "Kota Purple")]
-        KotaPurple
     }
 
     public enum WatermarkCorner

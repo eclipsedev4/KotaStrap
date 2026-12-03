@@ -21,7 +21,6 @@ KotaStrap is a Roblox bootstrapper for Windows that replaces the standard Roblox
   - no grass or still grass
   - low-detail meshes
 - **Kota crosshairs** – Dot, Cross and Circle cursors, plus matching shift-lock crosshairs.
-- **Skybox (experimental)** – Kota Night, Gray, Sunset and Purple. These replace the default Roblox sky, so they only show in games that don't use their own sky.
 - **KotaStrap watermark** – the KotaStrap banner sits in a corner of the Roblox window (top left by default, below Roblox's top bar), and you can pick which corner. It has a transparent background, clicks go straight through it, and it only shows while Roblox is the active window.
 - **Keystrokes & CPS overlay** – a small keyboard outline lights up the keys you press, and a mouse outline lights up the button you click with your clicks per second on each button. It only shows while Roblox is the active window.
 - **Clean Roblox logs** – deletes old log files with one click.

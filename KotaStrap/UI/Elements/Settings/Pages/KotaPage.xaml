@@ -119,13 +119,6 @@
         </controls:OptionControl>
 
         <controls:OptionControl
-            Header="Skybox (experimental)"
-            Description="Replaces Roblox's default sky. Only shows in games that use the default sky - games with their own sky keep it. For a sky that works everywhere, use Gray sky above.">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding SkyboxTask.Selections, Mode=OneTime}"
-                      SelectedItem="{Binding SkyboxTask.NewState, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
-        </controls:OptionControl>
-
-        <controls:OptionControl
             Header="Kota topbar"
             Description="Restyles the Roblox topbar in clean black and white.">
             <ui:ToggleSwitch IsChecked="{Binding CustomTopbar, Mode=TwoWay}" />

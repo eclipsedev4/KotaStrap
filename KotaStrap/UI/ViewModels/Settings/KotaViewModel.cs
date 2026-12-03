@@ -104,8 +104,6 @@ namespace KotaStrap.UI.ViewModels.Settings
 
         public EnumModPresetTask<ShiftLockCursor> ShiftLockTask => KotaPresets.ShiftLockTask;
 
-        public EnumModPresetTask<SkyboxType> SkyboxTask => KotaPresets.SkyboxTask;
-
         public bool CustomTopbar
         {
             get => App.Settings.Prop.KotaTopbar;

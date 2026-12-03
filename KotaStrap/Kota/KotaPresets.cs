@@ -9,7 +9,6 @@ namespace KotaStrap.Kota
     public static class KotaPresets
     {
         private const string CursorFolder = @"content\textures\Cursors\KeyboardMouse";
-        private const string SkyFolder = @"PlatformContent\pc\textures\sky";
 
         private static Dictionary<string, string> Cursor(string set, string source) => new()
         {
@@ -17,19 +16,8 @@ namespace KotaStrap.Kota
             { $@"{CursorFolder}\ArrowFarCursor.png", $"Cursor.{set}.ArrowFarCursor.png" }
         };
 
-        private static Dictionary<string, string> Sky(string set)
-        {
-            var map = new Dictionary<string, string>();
-
-            foreach (string face in new[] { "bk", "dn", "ft", "lf", "rt", "up" })
-                map[$@"{SkyFolder}\sky512_{face}.tex"] = $"Sky.{set}.sky512_{face}.png";
-
-            return map;
-        }
-
         private static EnumModPresetTask<CursorType>? _cursorTask;
         private static EnumModPresetTask<ShiftLockCursor>? _shiftLockTask;
-        private static EnumModPresetTask<SkyboxType>? _skyboxTask;
 
         public static EnumModPresetTask<CursorType> CursorTask => _cursorTask ??= new("CursorType", new()
         {
@@ -45,14 +33,6 @@ namespace KotaStrap.Kota
             { ShiftLockCursor.KotaDot, new() { { @"content\textures\MouseLockedCursor.png", "Cursor.KotaDot.MouseLockedCursor.png" } } },
             { ShiftLockCursor.KotaCross, new() { { @"content\textures\MouseLockedCursor.png", "Cursor.KotaCross.MouseLockedCursor.png" } } },
             { ShiftLockCursor.KotaCircle, new() { { @"content\textures\MouseLockedCursor.png", "Cursor.KotaCircle.MouseLockedCursor.png" } } },
-        });
-
-        public static EnumModPresetTask<SkyboxType> SkyboxTask => _skyboxTask ??= new("KotaSkybox", new()
-        {
-            { SkyboxType.KotaNight, Sky("KotaNight") },
-            { SkyboxType.KotaGray, Sky("KotaGray") },
-            { SkyboxType.KotaSunset, Sky("KotaSunset") },
-            { SkyboxType.KotaPurple, Sky("KotaPurple") },
         });
     }
 }

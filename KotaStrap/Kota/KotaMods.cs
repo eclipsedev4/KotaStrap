@@ -370,6 +370,50 @@ namespace KotaStrap.Kota
         }
         #endregion
 
+        #region Cleanup
+        /// <summary>
+        /// KotaStrap 1.0.6 had a skybox option that put normal images where Roblox expects its own .tex
+        /// sky format, which made Roblox close right after opening. Removes those files from the mods folder
+        /// (only ones that are PNG images, so a real .tex sky mod someone added themselves is left alone).
+        /// The mod pipeline then restores Roblox's original sky on the next launch.
+        /// </summary>
+        public static void RemoveBrokenSkybox()
+        {
+            const string LOG_IDENT = $"{LOG_IDENT_CLASS}::RemoveBrokenSkybox";
+
+            string folder = Path.Combine(Paths.Modifications, @"PlatformContent\pc\textures\sky");
+
+            if (!Directory.Exists(folder))
+                return;
+
+            byte[] pngSignature = { 0x89, 0x50, 0x4E, 0x47 };
+
+            foreach (string file in Directory.GetFiles(folder, "sky512_*.tex"))
+            {
+                try
+                {
+                    byte[] header = new byte[4];
+
+                    using (var stream = File.OpenRead(file))
+                    {
+                        if (stream.Read(header, 0, 4) < 4)
+                            continue;
+                    }
+
+                    if (header.SequenceEqual(pngSignature))
+                    {
+                        File.Delete(file);
+                        App.Logger.WriteLine(LOG_IDENT, $"Removed {Path.GetFileName(file)}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+        }
+        #endregion
+
         #region Log cleaner
         /// <summary>
         /// Deletes old Roblox log files (they pile up to hundreds of MB). Logs in use by a running Roblox are skipped.

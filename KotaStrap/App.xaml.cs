@@ -406,6 +406,9 @@ namespace KotaStrap
                     Settings.Save();
                 }
 
+                // KotaStrap 1.0.7: clean up the skybox files from 1.0.6 that made Roblox close on launch
+                KotaStrap.Kota.KotaMods.RemoveBrokenSkybox();
+
                 if (!Locale.SupportedLocales.ContainsKey(Settings.Prop.Locale))
                 {
                     Settings.Prop.Locale = "nil";
