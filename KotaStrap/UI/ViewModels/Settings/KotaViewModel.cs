@@ -100,7 +100,7 @@ namespace KotaStrap.UI.ViewModels.Settings
         #endregion
 
         #region Mods
-        public EnumModPresetTask<CursorType> CursorTask => KotaPresets.CursorTask;
+        public EnumModPresetTask<Enums.CursorType> CursorTask => KotaPresets.CursorTask;
 
         public EnumModPresetTask<ShiftLockCursor> ShiftLockTask => KotaPresets.ShiftLockTask;
 
