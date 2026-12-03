@@ -167,6 +167,19 @@
         </controls:OptionControl>
 
         <controls:OptionControl
+            Header="Keystrokes &amp; CPS"
+            Description="Shows a small keyboard (Q W E R, A S D F, Shift, Space) that lights up the keys you press, and a mouse that lights up the button you click with your clicks per second on each button.">
+            <ui:ToggleSwitch IsChecked="{Binding InputOverlay, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Keystrokes corner"
+            Description="Which corner of the Roblox window the keystrokes sit in.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding WatermarkCorners, Mode=OneTime}"
+                      SelectedItem="{Binding SelectedInputOverlayCorner, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
             Header="KotaStrap window"
             Description="When you launch through KotaStrap, the Roblox window is called &quot;Roblox with KotaStrap&quot; and uses the KotaStrap icon in the title bar and taskbar.">
             <ui:ToggleSwitch IsChecked="{Binding WindowBranding, Mode=TwoWay}" />

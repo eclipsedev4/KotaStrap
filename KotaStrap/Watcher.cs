@@ -22,6 +22,8 @@ namespace KotaStrap
 
         private readonly UI.Elements.Kota.KotaWatermarkWindow? _watermark;
 
+        private readonly UI.Elements.Kota.KotaInputOverlayWindow? _inputOverlay;
+
         public Watcher()
         {
             const string LOG_IDENT = "Watcher";
@@ -81,6 +83,20 @@ namespace KotaStrap
                 {
                     _watermark = new(_watcherData.ProcessId, App.Settings.Prop.KotaWatermarkCorner);
                     _watermark.Start();
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+
+            // keystrokes + mouse/CPS overlay
+            if (App.Settings.Prop.KotaInputOverlay)
+            {
+                try
+                {
+                    _inputOverlay = new(_watcherData.ProcessId, App.Settings.Prop.KotaInputOverlayCorner);
+                    _inputOverlay.Start();
                 }
                 catch (Exception ex)
                 {
@@ -160,6 +176,7 @@ namespace KotaStrap
             try
             {
                 _watermark?.Dispatcher.Invoke(_watermark.Stop);
+                _inputOverlay?.Dispatcher.Invoke(_inputOverlay.Stop);
             }
             catch (Exception ex)
             {

@@ -144,6 +144,18 @@ namespace KotaStrap.UI.ViewModels.Settings
             set => App.Settings.Prop.KotaWatermarkCorner = value;
         }
 
+        public bool InputOverlay
+        {
+            get => App.Settings.Prop.KotaInputOverlay;
+            set => App.Settings.Prop.KotaInputOverlay = value;
+        }
+
+        public WatermarkCorner SelectedInputOverlayCorner
+        {
+            get => App.Settings.Prop.KotaInputOverlayCorner;
+            set => App.Settings.Prop.KotaInputOverlayCorner = value;
+        }
+
         public bool ShowSplash
         {
             get => App.Settings.Prop.KotaShowSplash;

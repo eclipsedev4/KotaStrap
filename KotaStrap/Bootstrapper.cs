@@ -673,7 +673,7 @@ namespace KotaStrap
                     autoclosePids.Add(pid);
             }
 
-            if (App.Settings.Prop.EnableActivityTracking || App.Settings.Prop.KotaWindowBranding || App.Settings.Prop.KotaWatermark || StaticContent.WatermarkLocked || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
+            if (App.Settings.Prop.EnableActivityTracking || App.Settings.Prop.KotaWindowBranding || App.Settings.Prop.KotaWatermark || StaticContent.WatermarkLocked || App.Settings.Prop.KotaInputOverlay || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
             {
                 using var ipl = new InterProcessLock("Watcher", TimeSpan.FromSeconds(5));
 
