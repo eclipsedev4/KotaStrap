@@ -17,11 +17,11 @@ namespace KotaStrap
         public const string RobloxGroupURL = WebsiteBase;
 
         // KOTA: put your Discord server invite here
-        public const string DiscordURL = "https://discord.gg/YOUR_INVITE";
+        public const string DiscordURL = "https://discord.gg/nW4nVA35pD";
 
         // KOTA: create an app named "KotaStrap" at https://discord.com/developers/applications and paste its Application ID here.
         // Discord shows the app name, so profiles will read "Playing KotaStrap".
-        public const string DiscordApplicationId = "YOUR_DISCORD_APPLICATION_ID";
+        public const string DiscordApplicationId = "1577816653268263042";
 
         // Shown as the KotaStrap logo in Discord Rich Presence (works once the repo is pushed to GitHub)
         public const string KotaLogoUrl = $"https://raw.githubusercontent.com/{App.ProjectRepository}/main/Images/KotaIcon.png";
