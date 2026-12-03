@@ -32,6 +32,7 @@
     <Resource Include="Resources\RobloxStudio.png" />
     <Resource Include="Resources\WordmarkDark.png" />
     <Resource Include="Resources\WordmarkLight.png" />
+    <Resource Include="Resources\KotaIcon.png" />
     <Resource Include="Resources\Kota\SplashIcon.png" />
     <Resource Include="Resources\Kota\SplashText.png" />
     <Resource Include="Resources\Kota\SplashLine.png" />
