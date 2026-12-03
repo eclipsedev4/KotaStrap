@@ -83,12 +83,9 @@ namespace KotaStrap.UI.Elements.Kota
         {
             try
             {
-                if (_robloxHwnd == IntPtr.Zero || !IsWindow(_robloxHwnd))
-                {
-                    using var process = Process.GetProcessById(_processId);
-                    process.Refresh();
-                    _robloxHwnd = process.MainWindowHandle;
-                }
+                // find the window without opening the Roblox process (its anti-cheat blocks that)
+                if (!KotaStrap.Kota.KotaRobloxWindow.IsAlive(_robloxHwnd))
+                    _robloxHwnd = KotaStrap.Kota.KotaRobloxWindow.Find(_processId);
 
                 RobloxActive = _robloxHwnd != IntPtr.Zero
                     && !IsIconic(_robloxHwnd)
@@ -131,12 +128,6 @@ namespace KotaStrap.UI.Elements.Kota
                 };
 
                 SetWindowPos(_overlayHwnd, HWND_TOPMOST, x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
-            }
-            catch (ArgumentException)
-            {
-                // roblox has closed
-                _timer.Stop();
-                Hide();
             }
             catch (Exception ex)
             {

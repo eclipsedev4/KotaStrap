@@ -47,24 +47,14 @@ namespace KotaStrap.Kota
             {
                 try
                 {
-                    using var process = Process.GetProcessById(_processId);
-
-                    if (process.HasExited)
-                        return;
-
-                    process.Refresh();
-                    IntPtr hwnd = process.MainWindowHandle;
+                    // find the window without opening the Roblox process (its anti-cheat blocks that)
+                    IntPtr hwnd = KotaRobloxWindow.Find(_processId);
 
                     if (hwnd != IntPtr.Zero && Apply(hwnd) && !loggedSuccess)
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Branded the Roblox window");
                         loggedSuccess = true;
                     }
-                }
-                catch (ArgumentException)
-                {
-                    // process is gone
-                    return;
                 }
                 catch (Exception ex)
                 {
