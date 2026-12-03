@@ -161,7 +161,7 @@
 
         <controls:OptionControl
             Header="Watermark corner"
-            Description="Which corner of the Roblox window the banner sits in. Bottom right keeps it clear of the Da Hood leaderboard.">
+            Description="Which corner of the Roblox window the banner sits in. Top left keeps it clear of the Da Hood leaderboard and cash.">
             <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding WatermarkCorners, Mode=OneTime}"
                       SelectedItem="{Binding SelectedWatermarkCorner, Mode=TwoWay}" ItemTemplate="{StaticResource EnumItem}" />
         </controls:OptionControl>

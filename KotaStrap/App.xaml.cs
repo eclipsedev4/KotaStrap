@@ -396,6 +396,16 @@ namespace KotaStrap
                     Settings.Save();
                 }
 
+                // KotaStrap 1.0.7: watermark moves from bottom right (covered Da Hood's cash) to top left (once)
+                if (!Settings.Prop.KotaWatermarkCornerMigrated)
+                {
+                    if (Settings.Prop.KotaWatermarkCorner == WatermarkCorner.BottomRight)
+                        Settings.Prop.KotaWatermarkCorner = WatermarkCorner.TopLeft;
+
+                    Settings.Prop.KotaWatermarkCornerMigrated = true;
+                    Settings.Save();
+                }
+
                 if (!Locale.SupportedLocales.ContainsKey(Settings.Prop.Locale))
                 {
                     Settings.Prop.Locale = "nil";

@@ -35,13 +35,14 @@ namespace KotaStrap.Models.Persistable
         // KotaStrap configuration
         public bool KotaShowSplash { get; set; } = true;
         public bool KotaStyleMigrated { get; set; } = false;
+        public bool KotaWatermarkCornerMigrated { get; set; } = false;
         public int KotaFpsCap { get; set; } = 0; // 0 = leave Roblox's own setting alone
         public bool KotaFpsBoost { get; set; } = false;
         public bool KotaTopbar { get; set; } = true;
         public bool KotaHotbar { get; set; } = true;
         public bool KotaWindowBranding { get; set; } = true;
         public bool KotaWatermark { get; set; } = true;
-        public WatermarkCorner KotaWatermarkCorner { get; set; } = WatermarkCorner.BottomRight;
+        public WatermarkCorner KotaWatermarkCorner { get; set; } = WatermarkCorner.TopLeft;
         public bool KotaInputOverlay { get; set; } = false;
         public WatermarkCorner KotaInputOverlayCorner { get; set; } = WatermarkCorner.BottomLeft;
 

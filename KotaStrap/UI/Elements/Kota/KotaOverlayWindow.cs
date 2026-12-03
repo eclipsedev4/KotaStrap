@@ -24,6 +24,9 @@ namespace KotaStrap.UI.Elements.Kota
 
         private const double EdgeMargin = 14; // DIPs
 
+        // Roblox's own top bar (menu, chat, etc.) - top corners sit below it so its buttons stay clear
+        private const double RobloxTopBarHeight = 58; // DIPs
+
         private readonly int _processId;
         private readonly WatermarkCorner _corner;
         private readonly DispatcherTimer _timer;
@@ -115,7 +118,7 @@ namespace KotaStrap.UI.Elements.Kota
                 int margin = (int)Math.Round(EdgeMargin * dpi.DpiScaleX);
 
                 int left = origin.X + margin;
-                int top = origin.Y + margin;
+                int top = origin.Y + margin + (int)Math.Round(RobloxTopBarHeight * dpi.DpiScaleY);
                 int right = origin.X + client.Right - width - margin;
                 int bottom = origin.Y + client.Bottom - height - margin;
 
