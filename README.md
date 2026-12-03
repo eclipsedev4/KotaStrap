@@ -33,8 +33,3 @@ To ship an update, raise `<Version>` in `KotaStrap/KotaStrap.csproj` (for exampl
 ## Is it safe / can it get me banned?
 
 KotaStrap doesn't inject into Roblox or touch gameplay. It only does what other popular Roblox bootstrappers do: it downloads the official Roblox client, swaps image files in the client folder and sets allowed client settings.
-
-## Credits
-
-- Includes open-source launcher code by pizzaboxer and contributors (MIT). See `LICENSE`.
-- [wpfui](https://github.com/lepoco/wpfui) (MIT), included in `wpfui/`.
