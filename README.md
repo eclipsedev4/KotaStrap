@@ -1,0 +1,40 @@
+<p align="center">
+    <img src="Images/WordmarkDark.png#gh-dark-mode-only" width="460">
+    <img src="Images/WordmarkLight.png#gh-light-mode-only" width="460">
+</p>
+
+<p align="center"><b>The #1 Da Hood bootstrapper.</b></p>
+
+KotaStrap is a Roblox bootstrapper for Windows that replaces the standard Roblox launcher. It has a black-and-white interface and built-in mods.
+
+## Features
+
+- **Play Da Hood** – a one-click launch from the Kota page.
+- **FPS**
+  - **Frame rate cap**: sets Roblox's own *Maximum Frame Rate* setting before every launch. The options are 60, 120, 144, 165, 240, 360 and uncapped.
+  - **FPS Boost**: lowers anti-aliasing, texture quality and high-DPI scaling. It only uses flags that Roblox still allows on its FastFlag allowlist.
+- **Kota topbar and hotbar** – the Roblox topbar and backpack slots are restyled in clean black and white in **every game**. KotaStrap processes whatever images the installed Roblox version ships, so the restyle keeps working after Roblox updates. To use your own icon, drop a PNG with the same name into `Modifications\content\textures\ui\TopBar`. KotaStrap never overwrites your files.
+- **Opening animation** – the logo spins in, the "KotaStrap" text slides out from behind it, and then the underline draws in. The launch window plays the same animation while Roblox updates.
+- **Discord Rich Presence** – shows "Playing **KotaStrap**" with the KotaStrap logo, the game you're in and who made it. When joins are allowed (Integrations → *Allow activity joining*), friends get a **Join server** button.
+- **Auto-updater** – checks this repo's GitHub releases on launch and updates itself.
+- Also included: a custom mods folder, FastFlag editor, server location, multi-instance handling, the custom bootstrapper themes and more.
+
+## Setup (one time)
+
+1. **GitHub repo.** In `KotaStrap/App.xaml.cs`, set `ProjectRepository` to your `"username/KotaStrap"`. The auto-updater reads releases from it.
+2. **Discord.** Create an application named **KotaStrap** at https://discord.com/developers/applications. Then paste its *Application ID* into `DiscordApplicationId` in `KotaStrap/StaticContent.cs`. The logo loads from `Images/KotaIcon.png` in your repo, so nothing needs uploading to Discord. Also set `DiscordURL` to your server invite.
+3. **Build.** You can build in one of two ways:
+   - **GitHub (no installs):** push the repo, then push a tag such as `v1.0.0`. The *CI (Release)* workflow builds `KotaStrap-v1.0.0.exe` and publishes it as a release.
+   - **Locally:** install Visual Studio 2022 with *.NET desktop development* and the .NET 6 SDK. Open `KotaStrap.sln` and build **Release**.
+
+To ship an update, raise `<Version>` in `KotaStrap/KotaStrap.csproj` (for example to `1.0.1`) and push the matching tag (`v1.0.1`). Installed copies update themselves on their next launch.
+
+
+## Is it safe / can it get me banned?
+
+KotaStrap doesn't inject into Roblox or touch gameplay. It does the same things KotaStrap does: it downloads the official Roblox client, swaps image files in the client folder and sets allowed client settings.
+
+## Credits
+
+- Includes open-source launcher code by pizzaboxer and contributors (MIT). See `LICENSE`.
+- [wpfui](https://github.com/lepoco/wpfui) (MIT), included in `wpfui/`.

@@ -1,0 +1,83 @@
+<ui:UiPage x:Class="KotaStrap.UI.Elements.Settings.Pages.KotaPage"
+      x:Name="KotaPageView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:KotaStrap.UI.Elements.Controls"
+      mc:Ignorable="d"
+      d:DesignHeight="900" d:DesignWidth="800"
+      Title="KotaPage"
+      Scrollable="True">
+    <StackPanel Margin="0,0,14,14">
+
+        <!-- header -->
+        <Image x:Name="Wordmark" MaxWidth="360" HorizontalAlignment="Left" Margin="0,4,0,6"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+        <TextBlock Text="The #1 Da Hood bootstrapper. Faster frames, cleaner UI, same Roblox." FontSize="14"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <!-- Da Hood -->
+        <ui:CardAction Margin="0,16,0,0" Icon="Play24" Command="{Binding PlayDaHoodCommand}">
+            <StackPanel>
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Play Da Hood" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
+                           Text="Launches Da Hood straight through KotaStrap with all your Kota mods applied." />
+            </StackPanel>
+        </ui:CardAction>
+
+        <!-- FPS -->
+        <TextBlock Text="FPS" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
+
+        <controls:OptionControl
+            Header="Frame rate cap"
+            Description="Sets Roblox's Maximum Frame Rate before every launch. Roblox officially supports up to 240; higher values depend on your PC and Roblox allowing it.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding FpsCapOptions, Mode=OneTime}"
+                      DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding FpsCap, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="FPS Boost"
+            Description="Turns down the heavy graphics work (anti-aliasing, texture quality, high-DPI scaling) using only flags Roblox still allows. Big gain on weaker PCs.">
+            <ui:ToggleSwitch IsChecked="{Binding FpsBoost, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <!-- Custom UI -->
+        <TextBlock Text="Custom UI" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
+        <TextBlock Text="Applies in every game, Da Hood included. Turn off to get the normal Roblox look back on the next launch." FontSize="13"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+
+        <controls:OptionControl
+            Header="Kota topbar"
+            Description="Restyles the Roblox topbar in clean black and white.">
+            <ui:ToggleSwitch IsChecked="{Binding CustomTopbar, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="Kota hotbar"
+            Description="Restyles the hotbar (backpack slots) in the same black and white look.">
+            <ui:ToggleSwitch IsChecked="{Binding CustomHotbar, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <ui:CardAction Margin="0,8,0,0" Icon="Folder24" Command="{Binding OpenModsFolderCommand}">
+            <StackPanel>
+                <TextBlock FontSize="14" Text="Open mods folder" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
+                           Text="Want your own topbar icons? Drop a PNG with the same name into content\textures\ui\TopBar here and KotaStrap will use yours instead." />
+            </StackPanel>
+        </ui:CardAction>
+
+        <!-- Intro -->
+        <TextBlock Text="KotaStrap" FontSize="20" FontWeight="Medium" Margin="0,20,0,0" />
+
+        <controls:OptionControl
+            Header="Opening animation"
+            Description="Plays the KotaStrap logo intro when you open KotaStrap.">
+            <ui:ToggleSwitch IsChecked="{Binding ShowSplash, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Margin="0,16,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
+                   Text="Remember to press Save at the bottom to apply your changes." />
+    </StackPanel>
+</ui:UiPage>

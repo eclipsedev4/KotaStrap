@@ -1,0 +1,49 @@
+<Window x:Class="KotaStrap.UI.Elements.Bootstrapper.KotaDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:kota="clr-namespace:KotaStrap.UI.Elements.Kota"
+        Title="KotaStrap"
+        Width="600" Height="330"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/App.ico"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        Closing="Window_Closing">
+    <Border CornerRadius="16" Background="#0B0B0C" BorderBrush="#26262A" BorderThickness="1" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.55" Color="Black" />
+        </Border.Effect>
+        <Grid Margin="40,34,40,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <kota:KotaAnimatedLogo x:Name="Logo" Grid.Row="0" Margin="10,0,10,18" />
+
+            <TextBlock x:Name="StatusText" Grid.Row="1" Text="Starting KotaStrap..." Foreground="#E6E6E6"
+                       FontSize="14" HorizontalAlignment="Left" Margin="0,0,0,10" TextTrimming="CharacterEllipsis" />
+
+            <!-- slim black & white progress bar -->
+            <Grid Grid.Row="2" Height="4">
+                <Border Background="#26262A" CornerRadius="2" />
+                <Border x:Name="ProgressFill" Background="#F2F2F2" CornerRadius="2" HorizontalAlignment="Left" Width="0" />
+                <Border x:Name="MarqueeHost" ClipToBounds="True" CornerRadius="2">
+                    <Border x:Name="MarqueeBlock" Background="#F2F2F2" CornerRadius="2" Width="120" HorizontalAlignment="Left">
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="MarqueeSlide" X="-120" />
+                        </Border.RenderTransform>
+                    </Border>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,12,0,0">
+                <TextBlock Text="#1 Da Hood bootstrapper" Foreground="#66FFFFFF" FontSize="11" VerticalAlignment="Center" />
+                <Button x:Name="CancelButton" Content="Cancel" HorizontalAlignment="Right" Click="CancelButton_Click"
+                        Foreground="#B3FFFFFF" Background="Transparent" BorderThickness="0" Cursor="Hand" FontSize="12" Padding="8,2" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

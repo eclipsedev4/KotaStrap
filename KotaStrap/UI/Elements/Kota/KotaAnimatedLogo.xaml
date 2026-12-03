@@ -1,0 +1,45 @@
+<UserControl x:Class="KotaStrap.UI.Elements.Kota.KotaAnimatedLogo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             SnapsToDevicePixels="True">
+    <!--
+        Three layers cut from the KotaStrap wordmark, all on the same canvas so they line up exactly:
+        1. the logo mark   2. the "KotaStrap" text (slides out from behind the mark)   3. the underline (draws left to right)
+    -->
+    <Viewbox Stretch="Uniform">
+        <Grid x:Name="LogoCanvas" Width="1400" Height="411">
+
+            <!-- text: clipped to the right of the logo so it looks like it comes out from behind it -->
+            <Grid x:Name="TextHost" ClipToBounds="False">
+                <Grid.Clip>
+                    <RectangleGeometry Rect="400,0,1000,411" />
+                </Grid.Clip>
+                <Image x:Name="TextLayer" Source="pack://application:,,,/Resources/Kota/SplashText.png"
+                       RenderOptions.BitmapScalingMode="HighQuality" Opacity="0">
+                    <Image.RenderTransform>
+                        <TranslateTransform x:Name="TextSlide" X="-520" />
+                    </Image.RenderTransform>
+                </Image>
+            </Grid>
+
+            <!-- underline: grows from its left end (x = 445 of 1400) -->
+            <Image x:Name="LineLayer" Source="pack://application:,,,/Resources/Kota/SplashLine.png"
+                   RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.318,0.5">
+                <Image.RenderTransform>
+                    <ScaleTransform x:Name="LineGrow" ScaleX="0" />
+                </Image.RenderTransform>
+            </Image>
+
+            <!-- logo mark: on top, spins/scales in first; centre of the mark is ~ (205, 205) -->
+            <Image x:Name="IconLayer" Source="pack://application:,,,/Resources/Kota/SplashIcon.png"
+                   RenderOptions.BitmapScalingMode="HighQuality" Opacity="0" RenderTransformOrigin="0.146,0.5">
+                <Image.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="IconScale" ScaleX="0.6" ScaleY="0.6" />
+                        <RotateTransform x:Name="IconSpin" Angle="-35" />
+                    </TransformGroup>
+                </Image.RenderTransform>
+            </Image>
+        </Grid>
+    </Viewbox>
+</UserControl>
